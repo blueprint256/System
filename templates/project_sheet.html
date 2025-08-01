@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Projects Overview</h2>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle shadow">
+            <thead class="table-dark">
+                <tr>
+                    <th>Number</th>
+                    <th>Campaign Name</th>
+                    <th>Details</th>
+                    <th>Generated Slogan</th>
+                    <th>Image</th>
+                    <th>Status</th>
+                    <th>Content Title</th>
+                    <th>Description</th>
+                    <th>Publish Date</th>
+                    <th>Graphics Designer</th>
+                    <th>Marketeer</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Existing project entries -->
+                {% for project in projects %}
+                <tr>
+                    <td>#</td>
+                    <td>{{ project.campaign_name }}</td>
+                    <td>{{ project.details }}</td>
+                    <td>{{ project.generated_slogan }}</td>
+                    <td>
+                        {% if project.image_url %}
+                        <img src="{{ project.image_url }}" alt="Image" class="img-thumbnail" style="max-width: 120px;">
+                        {% else %}
+                        <span class="text-muted">No image</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ project.status or '-' }}</td>
+                    <td>{{ project.content_title or '-' }}</td>
+                    <td>{{ project.description or '-' }}</td>
+                    <td>{{ project.publish_date or '-' }}</td>
+                    <td>{{ project.designer_name or '-' }}</td>
+                    <td>{{ project.marketeer_name or '-' }}</td>
+                </tr>
+                {% endfor %}
+
+                <!-- Blank rows for new data entry -->
+                {% for _ in range(3) %}
+                <tr>
+                    <td>#</td>
+                    <td><input type="text" class="form-control" placeholder="Campaign Name"></td>
+                    <td><input type="text" class="form-control" placeholder="Details"></td>
+                    <td><input type="text" class="form-control" placeholder="Slogan"></td>
+                    <td><input type="file" class="form-control"></td>
+                    <td><input type="text" class="form-control" placeholder="Status"></td>
+                    <td><input type="text" class="form-control" placeholder="Content Title"></td>
+                    <td><input type="text" class="form-control" placeholder="Description"></td>
+                    <td><input type="date" class="form-control"></td>
+                    <td><input type="text" class="form-control" placeholder="Graphics Designer"></td>
+                    <td><input type="text" class="form-control" placeholder="Marketeer"></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

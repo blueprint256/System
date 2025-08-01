@@ -1,17 +1,27 @@
 from flask_sqlalchemy import SQLAlchemy
+from flask_login import UserMixin
+from werkzeug.security import generate_password_hash, check_password_hash
 
 db =SQLAlchemy()
 
 
 
 # system user model
-class User(db.Model):
+class User(UserMixin,db.Model):
     id = db.Column(db.Integer, primary_key=True)
     first_name = db.Column(db.String(50), index=True, unique=False)
     last_name = db.Column(db.String(50), index=True, unique=False)
     email = db.Column(db.String(150), index=True, unique=False)
+    password_hash = db.Column(db.String(300))
     img = db.Column(db.Text, index=True,
                     default="https://thumbs.dreamstime.com/b/user-profile-grey-icon-web-avatar-employee-symbol-user-profile-grey-icon-web-avatar-employee-symbol-sign-illustration-design-191067342.jpg")
+
+    def set_password(self,password):
+        self.password_hash= generate_password_hash(password)
+
+    def check_password(self,password):
+        return check_password_hash(self.password_hash,password)
+
 
 
 # designer model
