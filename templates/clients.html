@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+     <h1>Client users</h1>
+    <div>
+        {% for client in clients %}
+        <div class="card" style="width: 18rem;">
+         <img src="..." class="card-img-top" alt="...">
+         <div class="card-body">
+          <h5 class="card-title">{{ client.name }}</h5>
+             <p class="card-text">{{ client.email }}</p>
+             <a href="#" class="btn btn-primary">Edit 🖋️</a>
+         </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

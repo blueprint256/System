@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="pb-5">
+  <!-- Add System User -->
+  <h1 class="mb-4 fw-semibold fs-3">➕ Add System User</h1>
+  <form method="post" action="{{ url_for('add_user') }}">
+    {{ form.hidden_tag() }}
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        {{ form.first_name.label(class="form-label") }}
+        {{ form.first_name(class="form-control") }}
+      </div>
+      <div class="col-md-6 mb-3">
+        {{ form.last_name.label(class="form-label") }}
+        {{ form.last_name(class="form-control") }}
+      </div>
+      <div class="col-md-6 mb-3">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-control") }}
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary rounded-pill px-4">Submit</button>
+  </form>
+
+  <hr class="my-5">
+
+  <!-- Add Designer -->
+  <h1 class="mb-4 fw-semibold fs-3">🎨 Add Designer</h1>
+  <form method="post" action="{{ url_for('designers') }}">
+    {{ designer_form.hidden_tag() }}
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        {{ designer_form.first_name.label(class="form-label") }}
+        {{ designer_form.first_name(class="form-control") }}
+      </div>
+      <div class="col-md-6 mb-3">
+        {{ designer_form.last_name.label(class="form-label") }}
+        {{ designer_form.last_name(class="form-control") }}
+      </div>
+      <div class="col-md-6 mb-3">
+        {{ designer_form.email.label(class="form-label") }}
+        {{ designer_form.email(class="form-control") }}
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-success rounded-pill px-4">Submit</button>
+  </form>
+
+  <hr class="my-5">
+
+  <!-- Add Client -->
+  <h1 class="mb-4 fw-semibold fs-3">🧑‍💼 Add Client</h1>
+  <form method="post" action="{{ url_for('clients') }}">
+    {{ client_form.hidden_tag() }}
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        {{ client_form.name.label(class="form-label") }}
+        {{ client_form.name(class="form-control") }}
+      </div>
+      <div class="col-md-6 mb-3">
+        {{ client_form.contact.label(class="form-label") }}
+        {{ client_form.contact(class="form-control") }}
+      </div>
+      <div class="col-md-6 mb-3">
+        {{ client_form.email.label(class="form-label") }}
+        {{ client_form.email(class="form-control") }}
+      </div>
+    </div>
+    <p>{{ client_form.submit(class="btn btn-warning rounded-pill px-4 text-white") }}</p>
+  </form>
+</div>
+{% endblock %}
